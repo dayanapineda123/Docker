@@ -1,0 +1,23 @@
+services:
+  mongo-db:
+    build: .
+    restart: always
+    container_name: mongo-container
+    image: mi-mongo:latest
+    environment:
+        MONGO_INITDB_ROOT_USERNAME: root
+        MONGO_INITDB_ROOT_PASSWORD: "123456789"
+        MONGO_INITDB_DATABASE: mydb
+    ports:
+        - "27017:27017"
+    volumes:
+        - mongo-data:/data/db
+    networks:
+      - mongo-network
+
+volumes:
+  mongo-data:
+
+networks:
+  mongo-network:
+    driver: bridge

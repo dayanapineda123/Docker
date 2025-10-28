@@ -1,0 +1,24 @@
+name: mysql-sqlfile
+
+services:
+  mysql-surr:
+    image: mysql-sqlfile:latest
+    container_name: container-mysql-surr
+    build:
+      dockerfile: Dockerfile
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456789
+      MYSQL_DATABASE: surr
+    ports:
+      - "3351:3306"
+    volumes:
+      - mysql-surr:/var/lib/mysql
+    networks:
+      - mysql-surr-networks
+
+volumes:
+  mysql-surr:
+
+networks:
+  mysql-surr-networks:
+    driver: bridge

@@ -1,0 +1,23 @@
+    # https://hub.docker.com/r/portainer/portainer-ce
+
+    services: 
+
+        portainer-ce:
+            image: portainer/portainer-ce:alpine-sts
+
+            container_name: portainer-ce
+            networks:
+                - red_portainer_ce
+            restart: always
+            ports: 
+                - "8000:8000"
+                - "9100:9000"
+            volumes: 
+                - portainer_ce:/data
+                - /var/run/docker.sock:/var/run/docker.sock
+
+    volumes: 
+        portainer_ce:
+        
+    networks:
+        red_portainer_ce:
